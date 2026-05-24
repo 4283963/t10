@@ -1,0 +1,28 @@
+# MySQL 数据库备份工具配置文件
+
+mysql:
+  host: "127.0.0.1"
+  port: 3306
+  user: "root"
+  password: "your_password_here"
+  database: "your_database_name"
+  # 可选参数
+  no_tablespaces: true          # 跳过表空间定义 (适用于无 SUPER 权限的用户)
+  extra_args: ""                # 附加的 mysqldump 参数，例如: "--skip-lock-tables"
+
+sftp:
+  host: "backup-server.example.com"
+  port: 22
+  username: "backup_user"
+  # 认证方式二选一: 密码 或 私钥
+  password: "sftp_password"
+  # private_key: "~/.ssh/id_rsa"
+  # private_key_passphrase: ""   # 如果私钥有密码
+  remote_dir: "/backup/mysql"   # 远端备份目录
+  verify: true                  # 上传后校验文件大小
+
+backup:
+  local_dir: "./backups"        # 本地临时目录 (备份后会删除)
+  keep_local: false             # true 则保留本地备份文件
+  date_subdir: true             # 在远端按日期创建子目录 (YYYY-MM-DD)
+  retention_days: 7             # 保留备份天数，超过此天数的旧备份将被删除 (0 表示不清理)
